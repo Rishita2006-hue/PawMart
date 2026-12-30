@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PawPrint, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -10,9 +10,20 @@ export default function AuthCallbackPage() {
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [error, setError] = useState('');
+  const startedRef = useRef(false);
+  const mountedRef = useRef(true);
 
   useEffect(() => {
-    let active = true;
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+
     async function completeGoogleLogin() {
       try {
         const accessToken = await readSupabaseAccessToken();
@@ -21,7 +32,7 @@ export default function AuthCallbackPage() {
         }
 
         const result = await loginWithGoogle(accessToken);
-        if (!active) return;
+        if (!mountedRef.current) return;
 
         if (!result.ok) {
           await signOutSupabase();
@@ -32,15 +43,12 @@ export default function AuthCallbackPage() {
         showToast(`Welcome, ${result.user.name.split(' ')[0]}!`);
         navigate('/account', { replace: true });
       } catch (err) {
-        if (!active) return;
+        if (!mountedRef.current) return;
         setError(err.message || 'Could not complete Google Sign-In.');
       }
     }
 
     completeGoogleLogin();
-    return () => {
-      active = false;
-    };
   }, [loginWithGoogle, navigate, showToast]);
 
   return (
