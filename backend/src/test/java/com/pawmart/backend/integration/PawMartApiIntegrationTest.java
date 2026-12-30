@@ -577,6 +577,13 @@ class PawMartApiIntegrationTest {
     }
 
     @Test
+    void healthEndpointIsPublicAndExposesOnlyStatusUp() throws Exception {
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(content().json("{\"status\":\"UP\"}", true));
+    }
+
+    @Test
     void paymentEndpointsRequireAuthAndExposeTestModeConfig() throws Exception {
         mockMvc.perform(get("/api/payments/config")).andExpect(status().isUnauthorized());
         mockMvc.perform(post("/api/payments/create-order")
