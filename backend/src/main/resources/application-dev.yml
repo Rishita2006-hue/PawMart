@@ -1,0 +1,8 @@
+spring:
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    com.pawmart.backend: DEBUG
+    org.springframework.security: INFO

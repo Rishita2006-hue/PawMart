@@ -1,0 +1,125 @@
+/**
+ * Demo orders matching the future PostgreSQL `orders` + `order_items` schema.
+ */
+export const DEMO_ORDERS = [
+  {
+    id: 'PM-2026-1042',
+    userId: 'usr-101',
+    customerName: 'Priya Menon',
+    email: 'priya@pawmart.demo',
+    phone: '+91 98765 43210',
+    address: '42 Indiranagar 12th Main Road, Bengaluru, Karnataka - 560038',
+    createdAt: '2026-12-18',
+    status: 'Delivered',
+    paymentMethod: 'Demo Order (No Real Payment)',
+    subtotal: 2997,
+    deliveryFee: 0,
+    total: 2997,
+    items: [
+      {
+        productId: 'pm-001',
+        name: 'Chicken & Brown Rice Adult Kibble (3 kg)',
+        price: 1199,
+        quantity: 1,
+      },
+      {
+        productId: 'pm-007',
+        name: 'Crunchy Peanut Butter Bone Biscuits (350g)',
+        price: 399,
+        quantity: 2,
+      },
+      {
+        productId: 'pm-010',
+        name: 'Comfort-Fit Padded Walk Harness',
+        price: 999,
+        quantity: 1,
+      },
+    ],
+  },
+  {
+    id: 'PM-2026-1049',
+    userId: 'usr-101',
+    customerName: 'Priya Menon',
+    email: 'priya@pawmart.demo',
+    phone: '+91 98765 43210',
+    address: '42 Indiranagar 12th Main Road, Bengaluru, Karnataka - 560038',
+    createdAt: '2026-12-26',
+    status: 'Shipped',
+    paymentMethod: 'Demo Order (No Real Payment)',
+    subtotal: 3448,
+    deliveryFee: 0,
+    total: 3448,
+    items: [
+      {
+        productId: 'pm-016',
+        name: 'Cloud Shag Orthopedic Dog Bed (Large)',
+        price: 2799,
+        quantity: 1,
+      },
+      {
+        productId: 'pm-005',
+        name: 'Squeaky Plush Avocado Buddy',
+        price: 649,
+        quantity: 1,
+      },
+    ],
+  },
+  {
+    id: 'PM-2026-1051',
+    userId: 'usr-102',
+    customerName: 'Aarav Kulkarni',
+    email: 'aarav@pawmart.demo',
+    phone: '+91 98201 11223',
+    address: '18 Bandra West, Pali Hill Lane, Mumbai, Maharashtra - 400050',
+    createdAt: '2026-12-27',
+    status: 'Processing',
+    paymentMethod: 'Demo Order (No Real Payment)',
+    subtotal: 1998,
+    deliveryFee: 0,
+    total: 1998,
+    items: [
+      {
+        productId: 'pm-002',
+        name: 'Salmon & Sweet Potato Puppy Formula (2 kg)',
+        price: 1299,
+        quantity: 1,
+      },
+      {
+        productId: 'pm-013',
+        name: 'Soothing Oatmeal & Aloe Dog Shampoo (300 ml)',
+        price: 699,
+        quantity: 1,
+      },
+    ],
+  },
+  {
+    id: 'PM-2026-1054',
+    userId: 'usr-103',
+    customerName: 'Kavya Reddy',
+    email: 'kavya@pawmart.demo',
+    phone: '+91 99001 44556',
+    address: '9 Jubilee Hills Road No. 36, Hyderabad, Telangana - 500033',
+    createdAt: '2026-12-28',
+    status: 'Pending',
+    paymentMethod: 'Demo Order (No Real Payment)',
+    subtotal: 878,
+    deliveryFee: 99,
+    total: 977,
+    items: [
+      {
+        productId: 'pm-004',
+        name: 'Pastel Braided Cotton Tug Rope',
+        price: 449,
+        quantity: 1,
+      },
+      {
+        productId: 'pm-009',
+        name: 'Puppy Teething & Dental Chew Sticks (14 Pack)',
+        price: 429,
+        quantity: 1,
+      },
+    ],
+  },
+];
+
+export const ORDER_STATUSES = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];

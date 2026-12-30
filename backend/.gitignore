@@ -1,0 +1,40 @@
+# Build Output
+target/
+
+# Secrets & Environment Files
+.env
+.env.*
+!.env.example
+.env.supabase-migrate
+*.env
+*.env.*
+!*.env.example
+
+# Backups, Database Dumps & Archives
+backups/
+backend.env.local.bak
+*.bak
+*.backup
+*.dump
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Certificates & Private Keys
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# IDE, OS & Logs
+*.log
+.DS_Store
+.idea/
+*.iml
+.vscode/

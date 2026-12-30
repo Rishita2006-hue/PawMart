@@ -1,0 +1,51 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+backend/target/
+*.local
+
+# Secrets & Environment Files (never commit real secrets!)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/.env.supabase-migrate
+*.env
+*.env.*
+!*.env.example
+
+# Backups, Database Dumps & Archives
+backups/
+backend/backups/
+backend.env.local.bak
+*.bak
+*.backup
+*.dump
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Certificates & Private Keys
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# IDE, OS & Logs
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

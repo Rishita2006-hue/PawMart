@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:pawmart_test_db;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+app:
+  jwt:
+    # Test-only Base64-encoded 256-bit key (never used outside unit/integration tests)
+    secret: UGF3TWFydFRlc3RTZWNyZXRLZXlGb3JKV1RTaWduaW5nMjAyNk9ubHk=
+    expiration-ms: 3600000
+  supabase:
+    url: https://test-project.supabase.co
+    jwt-secret: pawmart-test-supabase-hs256-secret-key-at-least-32-bytes!
+    expected-audience: authenticated
+  razorpay:
+    key-id: ""
+    key-secret: ""
+  cors:
+    allowed-origins: http://localhost:5173
+  seed:
+    catalog: false
+    admin-email: ""
+    admin-password: ""
+    admin-name: Test Admin
+  commerce:
+    delivery-fee: 99
+    free-delivery-threshold: 999
